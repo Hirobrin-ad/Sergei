@@ -3,71 +3,67 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Сайт закрыт</title>
+<meta name="theme-color" content="#100d20">
+<title>Павлова Мария — секретное досье</title>
 <style>
-  :root {
-    --night: #0d1b2e;
-    --night-2: #16304d;
-    --snow: #eef4fb;
-    --muted: #9db3cc;
-    --glow: #ffd9a0;
-    --btn: #2aabee;
-    --btn-hover: #1d8fcb;
-  }
-  * { box-sizing: border-box; }
-  html, body { height: 100%; margin: 0; }
+  :root { color-scheme:dark; --bg:#100d20; --panel:#1b1730; --pink:#ff8fc8; --lav:#b7a4ff; --muted:#b9b2ce; }
+  * { box-sizing:border-box; }
   body {
-    font-family: "Segoe UI", system-ui, -apple-system, Roboto, sans-serif;
-    color: var(--snow);
-    background: radial-gradient(ellipse at 50% 0%, var(--night-2), var(--night) 70%);
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    padding: 24px;
-    overflow: hidden;
+    margin:0; min-height:100vh; padding:24px; display:grid; place-items:center;
+    font-family:Inter,system-ui,-apple-system,"Segoe UI",sans-serif; color:#fff;
+    background:radial-gradient(ellipse at 15% 10%,#46275b 0,transparent 38%),
+               radial-gradient(ellipse at 90% 90%,#252d60 0,transparent 35%),var(--bg);
   }
-  .snow { position: fixed; inset: 0; pointer-events: none; }
-  .snow i {
-    position: absolute; top: -10px;
-    width: 5px; height: 5px; border-radius: 50%;
-    background: #fff; opacity: .7;
-    animation: fall linear infinite;
-  }
-  @keyframes fall { to { transform: translateY(110vh); } }
-  main { position: relative; text-align: center; max-width: 480px; }
-  h1 { font-size: clamp(30px, 8vw, 44px); margin: 0 0 16px; font-weight: 700; }
-  p { margin: 0 0 12px; line-height: 1.55; color: var(--muted); font-size: 18px; }
-  .btn {
-    display: inline-block; margin-top: 20px;
-    padding: 14px 28px; border-radius: 999px;
-    background: var(--btn); color: #fff;
-    text-decoration: none; font-weight: 600; font-size: 17px;
-    box-shadow: 0 0 24px rgba(255, 217, 160, .25);
-    transition: background .2s;
-  }
-  .btn:hover { background: var(--btn-hover); }
-  .btn:focus-visible { outline: 3px solid var(--glow); outline-offset: 3px; }
-  @media (prefers-reduced-motion: reduce) { .snow { display: none; } }
+  main { width:min(620px,100%); text-align:center; padding:clamp(26px,6vw,48px);
+    border:1px solid #ffffff20; border-radius:28px; background:#1b1730dd;
+    box-shadow:0 25px 90px #0008; }
+  .tag { display:inline-block; padding:7px 12px; border:1px solid #ff8fc855; border-radius:99px;
+    color:#ffc1df; font-size:11px; font-weight:800; letter-spacing:.16em; text-transform:uppercase; }
+  .star { font-size:48px; margin:18px 0 8px; filter:drop-shadow(0 0 18px #ff8fc888); }
+  h1 { margin:0; font-size:clamp(34px,8vw,56px); letter-spacing:-.05em; }
+  h1 span { color:var(--pink); }
+  .lead { color:var(--muted); line-height:1.65; font-size:16px; margin:14px auto 24px; max-width:440px; }
+  .card { padding:18px; border:1px solid #ffffff18; border-radius:18px; background:#ffffff08; text-align:left; }
+  .row { display:flex; justify-content:space-between; gap:12px; padding:10px 0; border-bottom:1px solid #ffffff12; }
+  .row:last-child { border:0; }
+  .label { color:var(--muted); }
+  .value { color:#ffe0ef; font-weight:700; text-align:right; }
+  button { margin-top:22px; border:0; border-radius:14px; padding:14px 22px; cursor:pointer;
+    color:#211329; font-weight:800; font-size:15px; background:linear-gradient(110deg,var(--pink),var(--lav));
+    box-shadow:0 8px 28px #ff8fc833; }
+  button:hover { filter:brightness(1.08); transform:translateY(-1px); }
+  #result { min-height:28px; margin:16px 0 0; color:#ffd2e8; font-weight:700; }
+  footer { margin-top:24px; color:#827b9a; font-size:11px; line-height:1.5; }
+  @media(prefers-reduced-motion:reduce) { * { scroll-behavior:auto!important; transition:none!important; } }
 </style>
 </head>
 <body>
-  <div class="snow" id="snow" aria-hidden="true"></div>
-  <main>
-    <h1>Сайт закрыт</h1>
-    <p>Спасибо, что заглянули. Этот сайт больше не работает.</p>
-    <p>Если есть вопросы или хотите что-то обсудить, напишите мне в Telegram.</p>
-    <a class="btn" href="https://t.me/ArtemLilpip" target="_blank" rel="noopener">Написать в Telegram</a>
-  </main>
-  <script>
-    var s = document.getElementById('snow');
-    for (var i = 0; i < 40; i++) {
-      var f = document.createElement('i');
-      f.style.left = Math.random() * 100 + 'vw';
-      f.style.animationDuration = (8 + Math.random() * 10) + 's';
-      f.style.animationDelay = (-Math.random() * 18) + 's';
-      f.style.opacity = (0.3 + Math.random() * 0.5).toFixed(2);
-      s.appendChild(f);
-    }
-  </script>
+<main>
+  <div class="tag">Секретное досье · шуточная версия</div>
+  <div class="star" aria-hidden="true">✦</div>
+  <h1>Павлова <span>Мария</span></h1>
+  <p class="lead">Внимание! Обнаружен человек с подозрительно высоким уровнем легендарности. Комиссия всё ещё пытается разобраться.</p>
+  <section class="card" aria-label="Шуточное досье">
+    <div class="row"><span class="label">Имя</span><span class="value">Мария Павлова</span></div>
+    <div class="row"><span class="label">Статус</span><span class="value">Главный персонаж</span></div>
+    <div class="row"><span class="label">Уровень крутости</span><span class="value">Не поддаётся измерению</span></div>
+    <div class="row"><span class="label">Редкость</span><span class="value">Легендарная ✨</span></div>
+  </section>
+  <button id="check">Проверить уровень легендарности</button>
+  <p id="result" aria-live="polite"></p>
+  <footer>Это шуточная страница для развлечения, не официальный сайт и не настоящее досье.</footer>
+</main>
+<script>
+  const results = [
+    "Проверка завершена: легендарность подтверждена ✨",
+    "Система зависла. Слишком много харизмы.",
+    "Результат: 100 из 10. Пересчёт не требуется.",
+    "Комиссия постановила: Мария — главный персонаж этого дня.",
+    "Ошибка 404: обычность не найдена."
+  ];
+  document.getElementById("check").addEventListener("click", () => {
+    document.getElementById("result").textContent = results[Math.floor(Math.random() * results.length)];
+  });
+</script>
 </body>
 </html>
